@@ -4,7 +4,7 @@ export default function Marcas() {
   const track = [...brandLogos, ...brandLogos]
 
   return (
-    <section id="marcas" className="w-full overflow-hidden bg-ink py-18">
+    <section id="marcas" className="w-full overflow-hidden bg-gold-deep py-18">
       <div className="mx-auto mb-7.5 max-w-6xl px-6 sm:px-10">
         <span className="text-[13px] font-bold tracking-[0.2em] text-gold">CONFIANÇA</span>
         <h2 className="mt-2.5 text-[30px] text-bg">Marcas que confiaram em mim</h2>

@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Bodoni Moda", serif;
-  --font-script: "Caveat", cursive;
-  --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", serif;
+  --font-script: "Dancing Script", cursive;
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
 
   --color-bg: #f5f0e9;
   --color-ink: #302a28;
@@ -134,11 +134,53 @@
     border-radius: 8px;
   }
 
+  .step {
+    transition:
+      filter 0.35s ease,
+      opacity 0.35s ease,
+      scale 0.35s ease;
+  }
+  .step-circle {
+    transition: background-color 0.35s ease;
+  }
+  @keyframes step-wiggle {
+    0%,
+    100% {
+      rotate: 0deg;
+    }
+    25% {
+      rotate: -3deg;
+    }
+    75% {
+      rotate: 3deg;
+    }
+  }
+  .process-steps:has(.step:hover) .step:not(:hover) {
+    filter: grayscale(1) blur(2px);
+    opacity: 0.55;
+  }
+  .process-steps .step:hover {
+    scale: 1.1;
+    animation: step-wiggle 0.4s ease;
+  }
+  .process-steps .step:hover .step-circle {
+    background: var(--color-gold-deep) !important;
+    color: var(--color-bg) !important;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .marquee-track,
     .animate-pulse-ring,
     .animate-float {
       animation: none !important;
+    }
+    .step,
+    .step-circle {
+      transition: none;
+    }
+    .process-steps .step:hover {
+      scale: 1;
+      animation: none;
     }
   }
 }

@@ -46,10 +46,10 @@ export default function Sobre({ niches: apiNiches }: { niches?: ApiNiche[] | nul
         </div>
       </div>
 
-      <div className="w-full bg-blue py-11">
+      <div className="w-full bg-gradient-to-b from-ink to-blue py-11">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-10 px-6 text-center sm:px-10">
           <div className="flex-none">
-            <span className="text-[13px] font-bold tracking-[0.2em] text-ink">NICHOS &amp; SERVIÇOS</span>
+            <span className="text-[13px] font-bold tracking-[0.2em] text-bg">NICHOS &amp; SERVIÇOS</span>
             <div className="mt-4 flex flex-col items-center gap-2.5">
               {niches.map((n) => (
                 <span

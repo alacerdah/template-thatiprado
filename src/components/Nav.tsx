@@ -6,16 +6,14 @@ export default function Nav() {
   const [open, setOpen] = useState(false)
 
   return (
-    <header className="relative w-full bg-bg py-5">
+    <header className="absolute inset-x-0 top-0 z-30 w-full bg-bg/55 py-5 backdrop-blur-md sm:relative sm:bg-bg sm:backdrop-blur-none">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 sm:px-10">
         <div className="flex flex-col leading-none">
-          <div className="flex items-baseline">
-            <span className="font-display text-2xl font-bold uppercase tracking-wide text-gold-deep sm:text-[28px]">{creator.firstName}</span>
-            {creator.lastName && (
-              <span className="-ml-1.5 font-script text-[26px] font-bold text-ink sm:text-[30px]">{creator.lastName}</span>
-            )}
-          </div>
-          <span className="mt-0.5 text-[10px] font-bold tracking-[0.2em] text-ink/55 sm:text-[11px]">{creator.tagline}</span>
+          <span className="font-display text-2xl font-bold text-ink sm:text-[28px]">{creator.firstName}</span>
+          {creator.lastName && (
+            <span className="mt-1 text-[11px] font-bold tracking-[0.32em] text-gold-deep uppercase sm:text-[12px]">{creator.lastName}</span>
+          )}
+          <span className="mt-1.5 text-[10px] font-bold tracking-[0.2em] text-ink/55 sm:text-[11px]">{creator.tagline}</span>
         </div>
 
         <nav className="hidden items-center gap-7 xl:flex">
