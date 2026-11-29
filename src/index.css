@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bodoni Moda", serif;
+  --font-script: "Caveat", cursive;
+  --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: #f5f0e9;
+  --color-ink: #302a28;
+  --color-gold: #d8b9b5;
+  --color-gold-deep: #632f3d;
+  --color-blue: #a99a8c;
+  --color-blue-deep: #5a4a3d;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    margin: 0;
+  }
+  :focus-visible {
+    outline: 3px solid color-mix(in oklab, var(--color-blue-deep) 55%, transparent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-14px);
+    }
+  }
+  @keyframes pulse-ring {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgb(46 78 120 / 0.4);
+    }
+    50% {
+      box-shadow: 0 0 0 12px rgb(46 78 120 / 0);
+    }
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 24s linear infinite;
+  }
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+
+  .animate-pulse-ring {
+    animation: pulse-ring 2.2s ease-out infinite;
+  }
+
+  .animate-float {
+    animation: float 5s ease-in-out infinite;
+  }
+
+  .nav-link {
+    position: relative;
+    padding-bottom: 4px;
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: var(--color-gold-deep);
+    transition: width 0.25s ease;
+  }
+  .nav-link:hover::after {
+    width: 100%;
+  }
+
+  .polaroid {
+    transform: rotate(var(--r, 0deg));
+    transition: transform 0.3s ease;
+  }
+  .polaroid:hover {
+    transform: rotate(0deg) scale(1.05);
+    z-index: 5;
+  }
+
+  .card-tilt {
+    transform: rotate(-2deg);
+    transition: transform 0.35s ease;
+  }
+  .card-tilt:hover {
+    transform: rotate(0deg);
+  }
+
+  .media-card {
+    transition: transform 0.35s ease;
+  }
+  .media-card:hover {
+    transform: translateY(-6px);
+  }
+  .media-card:hover .media-card-img {
+    transform: scale(1.06);
+  }
+
+  .hscroll::-webkit-scrollbar {
+    height: 8px;
+  }
+  .hscroll::-webkit-scrollbar-thumb {
+    background: rgb(23 24 26 / 0.18);
+    border-radius: 8px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track,
+    .animate-pulse-ring,
+    .animate-float {
+      animation: none !important;
+    }
+  }
+}
