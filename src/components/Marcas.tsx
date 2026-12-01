@@ -13,8 +13,8 @@ export default function Marcas() {
       <div className="mb-10 overflow-hidden">
         <div className="marquee-track gap-14">
           {track.map((src, i) => (
-            <div key={src + i} className="flex h-16 w-28 flex-none items-center justify-center rounded-xl bg-bg/10 px-4">
-              <img src={src} alt="" className="max-h-9 max-w-full object-contain opacity-80 grayscale" />
+            <div key={src + i} className="flex size-24 flex-none items-center justify-center overflow-hidden rounded-full border-[3px] border-bg/70 bg-bg">
+              <img src={src} alt="" className="size-full object-cover" />
             </div>
           ))}
         </div>

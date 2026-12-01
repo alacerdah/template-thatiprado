@@ -10,9 +10,10 @@ const gradients = [
   'from-blue-deep to-ink',
 ]
 
-type Card = { key: string; client: string; tag: string; url?: string; platform?: string }
+type Card = { key: string; client: string; tag: string; url?: string; platform?: string; niche?: string }
 
-// nichos vêm do admin (ugc-admin) já ordenados; achata em uma lista só pro carrossel.
+// nichos vêm do admin (ugc-admin) já ordenados; achata em uma lista só pro carrossel,
+// marcando de qual nicho cada vídeo é, pra poder filtrar pelos chips do "Sobre".
 // Sem dado do admin ainda (null/undefined ou sem nenhum vídeo), cai no conteúdo estático.
 function cardsFrom(niches: ApiNiche[] | null | undefined): Card[] {
   const fromApi = (niches ?? []).flatMap((niche) =>
@@ -22,20 +23,43 @@ function cardsFrom(niches: ApiNiche[] | null | undefined): Card[] {
       tag: v.tag || v.platform,
       url: v.url,
       platform: v.platform,
+      niche: niche.name,
     })),
   )
   if (fromApi.length > 0) return fromApi
   return staticVideos.map((v, i) => ({ key: `${v.client}-${i}`, client: v.client, tag: v.tag }))
 }
 
-export default function Videos({ niches }: { niches?: ApiNiche[] | null }) {
-  const cards = cardsFrom(niches)
+export default function Videos({
+  niches,
+  selectedNiche,
+  onClearNiche,
+}: {
+  niches?: ApiNiche[] | null
+  selectedNiche?: string | null
+  onClearNiche?: () => void
+}) {
+  const allCards = cardsFrom(niches)
+  const cards = selectedNiche ? allCards.filter((c) => c.niche === selectedNiche) : allCards
 
   return (
     <section id="videos" className="w-full bg-white px-6 py-20 sm:px-10">
       <div className="mx-auto max-w-6xl">
         <span className="text-[13px] font-bold tracking-[0.2em] text-blue-deep">PORTFÓLIO</span>
-        <h2 className="mt-2.5 mb-7 text-[34px] text-ink">Vídeos &amp; conceitos pra feed</h2>
+        <div className="mt-2.5 mb-7 flex flex-wrap items-center gap-3">
+          <h2 className="text-[34px] text-ink">Vídeos &amp; conceitos pra feed</h2>
+          {selectedNiche && (
+            <button
+              type="button"
+              onClick={onClearNiche}
+              className="inline-flex items-center gap-1.5 rounded-full bg-blue-deep/10 px-4 py-1.5 text-[13px] font-semibold text-blue-deep transition hover:bg-blue-deep/20"
+            >
+              {selectedNiche} ✕
+            </button>
+          )}
+        </div>
+
+        {cards.length === 0 && <p className="mb-4 text-sm text-ink/55">Ainda não tem vídeo nesse nicho.</p>}
 
         <div className="hscroll flex gap-5.5 overflow-x-auto pb-4.5 [scroll-snap-type:x_mandatory]">
           {cards.map((v, i) => {

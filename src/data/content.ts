@@ -2,17 +2,22 @@
 // listas abaixo pelo conteúdo real de cada cliente que usar este template.
 
 export const creator = {
-  firstName: 'Thati',
+  firstName: 'Tathi',
   lastName: 'Prado',
   tagline: 'UGC PORTFOLIO',
   headline: 'Conteúdo autêntico que faz a sua marca parecer gente.',
   subheadline:
-    'UGC, vídeos e fotos pensados pra feed, ads e stories — com a sua marca sempre no centro da história.',
-  bio: '[Parágrafo curto contando sua história: há quanto tempo cria conteúdo, o que te diferencia e por que marcas confiam no seu olhar. Dois ou três frases, tom de conversa.]',
-  email: 'seuemail@exemplo.com',
+    'UGC de beleza, moda e lifestyle pensado pra feed, ads e stories — com a sua marca sempre no centro da história.',
+  bio: 'Sou criadora de conteúdo UGC apaixonada pelo universo digital, com um olhar atento a como as marcas se conectam de verdade com as pessoas. Gosto de criar conteúdos com identidade — naturais, criativos e verdadeiros — que não só mostram o produto, mas despertam identificação. Meu foco é beleza, moda e lifestyle.',
+  email: 'tati.prado@icloud.com',
 }
 
 export const creatorFullName = [creator.firstName, creator.lastName].filter(Boolean).join(' ')
+
+export const socials = {
+  instagram: 'https://instagram.com/tathipradoo',
+  tiktok: 'https://tiktok.com/@tathipradoo',
+}
 
 export const nav = [
   { href: '#sobre', label: 'Sobre' },
@@ -24,13 +29,13 @@ export const nav = [
 ]
 
 export const whyList = [
-  'Roteiro e edição pensados pra retenção',
-  'Entrega rápida, sem perrengue de prazo',
-  'Comunicação direta do briefing à entrega',
-  'Conteúdo que converte, não só bonito',
+  'Conteúdo com identidade, não só produto na tela',
+  'Comunicação natural, criativa e verdadeira',
+  'Olhar atento a como marcas realmente se conectam com as pessoas',
+  'Entrega em até 7 dias após receber o produto',
 ]
 
-export const niches = ['Beleza & Estética', 'Moda & Lifestyle', 'Casa & Decoração', 'UGC pago pra ads']
+export const niches = ['Beleza & Skincare', 'Moda', 'Lifestyle & Autocuidado', 'Maternidade']
 
 export const videos = [
   { client: 'Nome do Cliente', tag: 'Paid social' },
@@ -41,26 +46,40 @@ export const videos = [
 ]
 
 export const steps = [
-  { title: 'Briefing', text: 'A gente alinha objetivo, tom de voz e referências.' },
-  { title: 'Roteiro', text: 'Construo o roteiro e envio pra sua aprovação.' },
-  { title: 'Gravação', text: 'Gravo e edito com a sua identidade visual.' },
-  { title: 'Entrega', text: 'Arquivos finais prontos pra subir, no prazo combinado.' },
+  { title: 'Briefing', text: 'Entendo as necessidades e o estilo da marca pra criar um conteúdo com personalidade.' },
+  { title: 'Roteiro', text: 'Construo o roteiro com base nesse briefing e envio pra sua pré-aprovação.' },
+  { title: 'Gravação', text: 'Gravo e edito com estética clean e comunicação natural.' },
+  { title: 'Entrega', text: 'Te entrego em até 7 dias após receber o produto, dentro do prazo combinado.' },
 ]
 
 export const brandLogos = [
-  '/images/brands/chanel.png',
-  '/images/brands/dove.png',
-  '/images/brands/fenty-beauty.jpg',
-  '/images/brands/lorealistart.jpg',
-  '/images/brands/Nivea_logo.svg.webp',
-  '/images/brands/philips.png',
-  '/images/brands/cea.svg',
-  '/images/brands/beyoung.jpg',
-  '/images/brands/weza.jpg',
+  '/images/brands/dove.jpg',
+  '/images/brands/omo.jpg',
+  '/images/brands/seda.avif',
+  '/images/brands/cif.jpg',
+  '/images/brands/creamy.jpg',
+  '/images/brands/hidracce.jpg',
+  '/images/brands/perfit.png',
+  '/images/brands/Uzzelui.png',
+  '/images/brands/garnier.jpg',
+  '/images/brands/acqua48.jpg',
+  '/images/brands/alonefit.png',
+  '/images/brands/bigboom.webp',
+  '/images/brands/brizza-eyewear.jpg',
+  '/images/brands/ftw.webp',
+  '/images/brands/kaisan.png',
+  '/images/brands/myslimdream.jpg',
+  '/images/brands/nobreakcoffe.jpg',
+  '/images/brands/plenea.jpg',
+  '/images/brands/puzi.jpg',
+  '/images/brands/saintgermain.jpg',
+  '/images/brands/snowpijamas.png',
+  '/images/brands/wisecat.png',
+  '/images/brands/you-k.webp',
 ]
 
 export const stats = [
-  { value: '[50+]', label: 'marcas atendidas' },
+  { value: '+20', label: 'marcas atendidas' },
   { value: '[20M+]', label: 'visualizações geradas' },
   { value: '[3+ anos]', label: 'de experiência' },
 ]

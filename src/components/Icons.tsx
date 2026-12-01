@@ -54,6 +54,8 @@ export function IconButton({ href, label, children, dark = false }: { href: stri
     <a
       href={href}
       aria-label={label}
+      target="_blank"
+      rel="noopener noreferrer"
       className={
         dark
           ? 'group flex size-[38px] items-center justify-center rounded-full border-[1.5px] border-bg/45 transition hover:bg-bg'

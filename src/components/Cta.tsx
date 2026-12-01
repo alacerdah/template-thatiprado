@@ -1,4 +1,4 @@
-import { creator, creatorFullName } from '../data/content'
+import { creator, creatorFullName, socials } from '../data/content'
 import { IconButton, InstagramIcon, TiktokIcon, YoutubeIcon } from './Icons'
 
 export default function Cta() {
@@ -16,14 +16,14 @@ export default function Cta() {
             href={`mailto:${creator.email}`}
             className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-bg bg-gold px-7 py-3.5 text-[15px] font-bold text-ink transition hover:-translate-y-0.5 hover:bg-bg"
           >
-            [{creator.email}]
+            {creator.email}
           </a>
         </div>
         <div className="mt-8 flex gap-3.5">
-          <IconButton href="#" label="Instagram" dark>
+          <IconButton href={socials.instagram} label="Instagram" dark>
             <InstagramIcon />
           </IconButton>
-          <IconButton href="#" label="TikTok" dark>
+          <IconButton href={socials.tiktok} label="TikTok" dark>
             <TiktokIcon />
           </IconButton>
           <IconButton href="#" label="YouTube" dark>

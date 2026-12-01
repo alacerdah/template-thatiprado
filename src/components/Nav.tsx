@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { creator, nav } from '../data/content'
+import { creator, nav, socials } from '../data/content'
 import { CloseIcon, IconButton, InstagramIcon, MenuIcon, TiktokIcon } from './Icons'
 
 export default function Nav() {
@@ -25,10 +25,10 @@ export default function Nav() {
         </nav>
 
         <div className="hidden items-center gap-3 xl:flex">
-          <IconButton href="#" label="Instagram">
+          <IconButton href={socials.instagram} label="Instagram">
             <InstagramIcon />
           </IconButton>
-          <IconButton href="#" label="TikTok">
+          <IconButton href={socials.tiktok} label="TikTok">
             <TiktokIcon />
           </IconButton>
           <a
@@ -60,10 +60,10 @@ export default function Nav() {
             ))}
           </nav>
           <div className="flex items-center gap-3">
-            <IconButton href="#" label="Instagram">
+            <IconButton href={socials.instagram} label="Instagram">
               <InstagramIcon />
             </IconButton>
-            <IconButton href="#" label="TikTok">
+            <IconButton href={socials.tiktok} label="TikTok">
               <TiktokIcon />
             </IconButton>
           </div>
